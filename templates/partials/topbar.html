@@ -1,0 +1,30 @@
+<header class="app-topbar">
+    <div class="topbar-left">
+        <button type="button" class="topbar-mobile-toggle" aria-label="Buka menu">
+            <i class="bi bi-list"></i>
+        </button>
+        <span class="topbar-title">
+            {% if dashboard_view %}
+                {% if active_dashboard == 'overview' %}Dashboard Overview
+                {% elif active_dashboard == 'projects' %}Manajemen Proyek
+                {% elif active_dashboard == 'profile' %}Profil &amp; Pendidikan
+                {% elif active_dashboard == 'messages' %}Pesan Masuk
+                {% else %}Dashboard{% endif %}
+            {% else %}
+                {% if active_page == 'home' %}Home
+                {% elif active_page == 'about' %}About
+                {% elif active_page == 'portfolio' %}Portfolio
+                {% elif active_page == 'contact' %}Contact
+                {% else %}Portfolio{% endif %}
+            {% endif %}
+        </span>
+    </div>
+    <div class="topbar-actions">
+        {% if dashboard_view and is_admin_logged_in %}
+        <span class="admin-pill d-none d-md-inline-flex"><i class="bi bi-shield-lock"></i> {{ admin_username }}</span>
+        {% endif %}
+        <button type="button" class="theme-toggle-btn" aria-label="Ganti tema gelap/terang">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
+    </div>
+</header>

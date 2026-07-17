@@ -1,0 +1,36 @@
+/* ===== Bootstrap utility overrides to match the dark-blue theme ===== */
+.text-secondary { color: var(--muted) !important; }
+.text-light { color: var(--text) !important; }
+small, .small { font-size: .82rem; }
+
+.container-fluid { max-width: 1320px; }
+
+/* ===== Generic row/col spacing already handled by bootstrap grid, just ensure gaps look right ===== */
+.row.g-4 > * { margin-bottom: 0; }
+
+/* ===== Site footer note on public pages ===== */
+.site-footer-note {
+    color: var(--muted-2);
+    font-size: .82rem;
+}
+
+/* ===== Table wrapper used in dashboard, but also usable elsewhere ===== */
+.table-responsive-mobile { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); }
+
+/* ===== Portfolio / project grid page top spacing ===== */
+.section-block .row.g-4 { margin-top: 2px; }
+
+/* ===== Scrollbar (global, webkit) ===== */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,214,.25); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148,163,214,.4); }
+
+/* ===== Selection color ===== */
+::selection { background: var(--accent-soft); color: var(--text); }
+
+/* ===== Focus outline consistency ===== */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

@@ -1,0 +1,71 @@
+<aside class="app-sidebar">
+    <div class="sidebar-top">
+        <a href="{{ url_for('index') }}" class="sidebar-brand">
+            <span class="brand-initial">WN</span><span> Portfolio</span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" aria-label="Ciutkan sidebar">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+    </div>
+
+    <div class="sidebar-profile">
+        <div class="sidebar-avatar">
+            {% if profile and profile.photo_file %}
+                <img src="{{ url_for('static', filename='uploads/' ~ profile.photo_file) }}" alt="{{ profile.full_name }}">
+            {% else %}
+                <i class="bi bi-person-fill"></i>
+            {% endif %}
+        </div>
+        <div class="sidebar-name">{{ profile.full_name if profile else 'Mahasiswa' }}</div>
+        <div class="sidebar-role">{{ profile.headline if profile else 'Informatics Engineering Student' }}</div>
+    </div>
+
+    <nav class="sidebar-menu">
+        {% if dashboard_view %}
+            <a href="{{ url_for('dashboard_index') }}" class="{% if active_dashboard == 'overview' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('dashboard_projects') }}" class="{% if active_dashboard == 'projects' %}active{% endif %}">
+                <i class="bi bi-kanban"></i><span>Proyek</span>
+            </a>
+            <a href="{{ url_for('dashboard_profile') }}" class="{% if active_dashboard == 'profile' %}active{% endif %}">
+                <i class="bi bi-person-badge"></i><span>Profil</span>
+            </a>
+            <a href="{{ url_for('dashboard_messages') }}" class="{% if active_dashboard == 'messages' %}active{% endif %}">
+                <i class="bi bi-inbox"></i><span>Pesan</span>
+                {% if unread_messages %}<span class="menu-badge">{{ unread_messages }}</span>{% endif %}
+            </a>
+            <a href="{{ url_for('index') }}">
+                <i class="bi bi-box-arrow-left"></i><span>Lihat Publik</span>
+            </a>
+            <a href="{{ url_for('dashboard_logout') }}">
+                <i class="bi bi-power"></i><span>Logout</span>
+            </a>
+        {% else %}
+            <a href="{{ url_for('index') }}" class="{% if active_page=='home' %}active{% endif %}">
+                <i class="bi bi-house-door-fill"></i><span>Home</span>
+            </a>
+            <a href="{{ url_for('about') }}" class="{% if active_page=='about' %}active{% endif %}">
+                <i class="bi bi-person-fill"></i><span>About</span>
+            </a>
+            <a href="{{ url_for('about') }}#skills" class="{% if active_page=='skills' %}active{% endif %}">
+                <i class="bi bi-bar-chart-fill"></i><span>Skills</span>
+            </a>
+            <a href="{{ url_for('portfolio') }}" class="{% if active_page=='portfolio' %}active{% endif %}">
+                <i class="bi bi-briefcase-fill"></i><span>Portfolio</span>
+            </a>
+            <a href="{{ url_for('contact') }}" class="{% if active_page=='contact' %}active{% endif %}">
+                <i class="bi bi-envelope-fill"></i><span>Contact</span>
+            </a>
+            <a href="{{ url_for('dashboard_index') if is_admin_logged_in else url_for('dashboard_login') }}">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </a>
+        {% endif %}
+    </nav>
+
+    <div class="sidebar-footer">
+        © {{ current_year }} {{ profile.full_name if profile else 'Portfolio' }}<br>
+        Built with Flask &amp; SQLite
+    </div>
+</aside>
+<div class="sidebar-overlay"></div>
