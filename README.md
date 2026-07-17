@@ -124,8 +124,8 @@ http://127.0.0.1:5000
 
 Gunakan akun bawaan berikut:
 
-- **Username:** `admin`
-- **Password:** `admin123`
+- **Username:** `herlambang`
+- **Password:** `herlambang777`
 
 ## Konfigurasi Penting
 
